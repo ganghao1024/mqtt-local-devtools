@@ -156,7 +156,13 @@ const elements = {
   detailQos: document.querySelector("#detailQos"),
   detailClientId: document.querySelector("#detailClientId"),
   detailConnection: document.querySelector("#detailConnection"),
-  copyButton: document.querySelector("#copyButton")
+  copyButton: document.querySelector("#copyButton"),
+  drawerBackdrop: document.querySelector("#drawerBackdrop"),
+  toggleSidebarDrawerButton: document.querySelector("#toggleSidebarDrawerButton"),
+  toggleDetailsDrawerButton: document.querySelector("#toggleDetailsDrawerButton"),
+  toggleBottomDetailsButton: document.querySelector("#toggleBottomDetailsButton"),
+  closeSidebarDrawerButton: document.querySelector("#closeSidebarDrawerButton"),
+  closeDetailsDrawerButton: document.querySelector("#closeDetailsDrawerButton")
 };
 elements.timeOrderFilter.value = state.timeOrder;
 
@@ -176,9 +182,28 @@ function scheduleLiveRender() {
 function defaultPaneWidths() {
   const width = elements.workspace.clientWidth || window.innerWidth || 1280;
   return {
-    left: Math.max(220, Math.round(width * 0.18)),
-    right: Math.max(340, Math.round(width * 0.31))
+    left: Math.min(280, Math.max(220, Math.round(width * 0.18))),
+    right: Math.min(480, Math.max(340, Math.round(width * 0.30)))
   };
+}
+
+let activeDrawer = "";
+
+function setResponsiveDrawer(name) {
+  const width = window.innerWidth || 1280;
+  let next = name || "";
+  if (next === "sidebar" && width > 680) next = "";
+  if (next === "details" && width > 900) next = "";
+  activeDrawer = next;
+  if (next) elements.workspace.dataset.drawer = next;
+  else delete elements.workspace.dataset.drawer;
+  elements.toggleSidebarDrawerButton?.setAttribute("aria-expanded", String(next === "sidebar"));
+  elements.toggleDetailsDrawerButton?.setAttribute("aria-expanded", String(next === "details"));
+  elements.toggleBottomDetailsButton?.setAttribute("aria-expanded", String(next === "details"));
+}
+
+function toggleResponsiveDrawer(name) {
+  setResponsiveDrawer(activeDrawer === name ? "" : name);
 }
 
 function applyPaneWidths(activePane = "both") {
@@ -781,7 +806,7 @@ function renderTopicGroups() {
   const topicSelected = state.selectedTopicGroup !== "all";
   elements.activeTopicFilter.classList.toggle("hidden", !topicSelected);
   elements.activeTopicFilter.textContent = topicSelected
-    ? (state.selectedTopic !== "all" ? state.selectedTopic : state.selectedTopicGroup)
+    ? "已选中主题：" + (state.selectedTopic !== "all" ? state.selectedTopic : state.selectedTopicGroup)
     : "";
 }
 
@@ -1051,6 +1076,7 @@ function selectEvent(event) {
   renderDetails({ scrollActive: Boolean(elements.detailsSearchInput.value.trim()) });
   renderPacketWindow();
   globalThis.__MQTT_PANEL_ANALYSIS__?.onSelect();
+  if ((window.innerWidth || 1280) <= 900) setResponsiveDrawer("details");
 }
 
 function downloadJson() {
@@ -1205,6 +1231,11 @@ document.addEventListener("keydown", (event) => {
     && (target.matches("input, select, textarea") || target.isContentEditable);
 
   if (event.key === "Escape") {
+    if (activeDrawer) {
+      setResponsiveDrawer("");
+      event.preventDefault();
+      return;
+    }
     clearFilters();
     if (isEditing) target.blur();
     event.preventDefault();
@@ -1247,9 +1278,17 @@ setInterval(() => {
   renderStatus();
 }, 1000);
 
+elements.toggleSidebarDrawerButton?.addEventListener("click", () => toggleResponsiveDrawer("sidebar"));
+elements.toggleDetailsDrawerButton?.addEventListener("click", () => toggleResponsiveDrawer("details"));
+elements.toggleBottomDetailsButton?.addEventListener("click", () => toggleResponsiveDrawer("details"));
+elements.closeSidebarDrawerButton?.addEventListener("click", () => setResponsiveDrawer(""));
+elements.closeDetailsDrawerButton?.addEventListener("click", () => setResponsiveDrawer(""));
+elements.drawerBackdrop?.addEventListener("click", () => setResponsiveDrawer(""));
+
 installPaneResizer(elements.leftPaneResizer, "left");
 installPaneResizer(elements.rightPaneResizer, "right");
 window.addEventListener("resize", () => {
+  setResponsiveDrawer(activeDrawer);
   applyPaneWidths();
   renderPacketWindow();
 });
@@ -1280,5 +1319,5 @@ globalThis.__MQTT_PANEL_ANALYSIS_SOURCE__ = Object.freeze({
   evictedCount: () => state.evictedCount,
   paused: () => state.paused,
   port,
-  version: () => extensionApi.runtime.getManifest?.().version || "0.8.6"
+  version: () => extensionApi.runtime.getManifest?.().version || "0.8.7"
 });

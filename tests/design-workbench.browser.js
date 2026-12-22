@@ -43,6 +43,26 @@ async page => {
       if (module === 'mqtt') assert(await page.locator('.filters-bar').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'filters wrap without horizontal scroll');
       if (module === 'analysis') assert(JSON.stringify(await page.locator('.analysis-matrix-table tbody tr').evaluateAll(rows => rows.map(row => row.dataset.matrixId))) === JSON.stringify(matrixIds), 'responsive matrix retains every row and order');
     }
+    if (width === 900) {
+      await page.locator('#mqttModuleButton').click();
+      await page.locator('#toggleDetailsDrawerButton').click();
+      assert(await page.locator('#detailsPane').isVisible(), '900px details drawer can be opened');
+      await page.screenshot({ path: '.playwright-cli/design-mqtt-900-drawer.png' });
+      await page.keyboard.press('Escape');
+      assert(!(await page.locator('#detailsPane').isVisible()), '900px details drawer closes on Escape');
+    }
+    if (width === 640) {
+      await page.locator('#mqttModuleButton').click();
+      await page.locator('#toggleSidebarDrawerButton').click();
+      assert(await page.locator('#connectionsPane').isVisible(), '640px sidebar drawer can be opened');
+      await page.locator('#closeSidebarDrawerButton').click();
+      assert(!(await page.locator('#connectionsPane').isVisible()), '640px sidebar drawer closes');
+      await page.locator('#toggleBottomDetailsButton').click();
+      assert(await page.locator('#detailsPane').isVisible(), '640px bottom details sheet can be opened');
+      await page.screenshot({ path: '.playwright-cli/design-mqtt-640-drawer.png' });
+      await page.locator('#closeDetailsDrawerButton').click();
+      assert(!(await page.locator('#detailsPane').isVisible()), '640px bottom details sheet closes');
+    }
     await page.locator('#analysisModuleButton').click();
     await page.screenshot({ path: '.playwright-cli/design-analysis-' + width + '.png' });
   }
@@ -61,6 +81,10 @@ async page => {
   const before = await page.locator('#curlImportCard').evaluate(el => el.getBoundingClientRect().height);
   await page.keyboard.press('ArrowDown');
   assert(await page.locator('#curlImportCard').evaluate(el => el.getBoundingClientRect().height) > before, 'HTTP resizer still works');
+  await page.locator('#toggleCurlCollapseButton').click();
+  assert(await page.locator('#curlImportCard').evaluate(el => el.getBoundingClientRect().height <= 50), 'cURL import card collapses cleanly');
+  await page.locator('#toggleCurlCollapseButton').click();
+  assert(await page.locator('#curlImportCard').evaluate(el => el.getBoundingClientRect().height > 80), 'cURL import card expands cleanly');
   await page.screenshot({ path: '.playwright-cli/design-http.png' });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert(await page.locator('#sendHttpButton').evaluate(el => parseFloat(getComputedStyle(el).transitionDuration) <= .001), 'reduced-motion preference respected');

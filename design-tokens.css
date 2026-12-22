@@ -1,21 +1,31 @@
-/* Shared dark workbench theme. See docs/design-system.md for sources and usage. */
+/* Shared Pulse Obsidian dark workbench tokens. See docs/design-system.md for sources and usage. */
 :root {
   color-scheme: dark;
+  /* Core surfaces (4-tier obsidian elevation; --bg matches icons/icon.svg base) */
   --bg: #0b1018;
-  --surface: #131c28;
-  --surface-subtle: #0e1621;
-  --surface-hover: #1b2a3e;
-  --surface-selected: #12303a;
-  --border: #33465e;
-  --border-soft: #233247;
-  --text: #e8eef7;
-  --text-soft: #c6d3e3;
-  --muted: #a1b1c7;
-  --muted-2: #91a1b7;
-  /* Brand colors come from the current pulse icon in icons/icon.svg. */
+  --surface-subtle: #0d141f;
+  --surface: #111926;
+  --surface-elevated: #162133;
+  --surface-hover: #1a273b;
+  --surface-selected: #0f2933;
+
+  /* Crisp structural & interactive borders */
+  --border-soft: #1a2536;
+  --border: #243349;
+  --control-bg: #0d141f;
+  --control-border: #5b728f;
+  --brand-border: #1e6676;
+
+  /* High-legibility dark text hierarchy (>= 4.5:1 on all supported surfaces) */
+  --text: #edf2f9;
+  --text-soft: #c5d3e6;
+  --muted: #9eb0c8;
+  --muted-2: #8fa3be;
+
+  /* Brand pulse cyan (matches icons/icon.svg pulse stroke) */
   --brand: #22d3ee;
   --brand-hover: #67e8f9;
-  --brand-subtle: #102b34;
+  --brand-subtle: #0f2933;
   --brand-glow: #22d3ee33;
   --blue: var(--brand);
   --blue-bright: var(--brand-hover);
@@ -23,26 +33,32 @@
   --action: var(--brand);
   --action-hover: var(--brand-hover);
   --action-text: var(--bg);
-  --green: #258a5b;
-  --green-bright: #6cddab;
-  --success-bg: #122e26;
-  --success-border: #2f7659;
-  --danger: #ff8e92;
-  --danger-bg: #361d28;
-  --danger-border: #9c4b60;
-  --warning: #edca80;
-  --warning-bg: #2b2519;
-  --warning-border: #856a37;
-  --info-bg: var(--brand-subtle);
-  --control-bg: #111b28;
-  --control-border: #557b88;
   --focus: var(--brand);
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
-  --mono: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+
+  /* Semantic status & diff roles */
+  --green: #168056;
+  --green-bright: #34d399;
+  --success-bg: #0e2921;
+  --success-border: #1d614a;
+  --sky: #38bdf8;
+  --sky-bg: #0d2436;
+  --sky-border: #1d567a;
+  --danger: #fb7185;
+  --danger-bg: #2a151e;
+  --danger-border: #8a354b;
+  --warning: #fbbf24;
+  --warning-bg: #29200e;
+  --warning-border: #7c5f1b;
+  --violet: #c084fc;
+  --info-bg: var(--brand-subtle);
+
+  /* Typography & layout rhythm */
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --mono: "JetBrains Mono", Consolas, "SFMono-Regular", "Liberation Mono", monospace;
   --text-xs: 12px;
   --text-sm: 13px;
   --text-md: 14px;
-  --text-lg: 18px;
+  --text-lg: 17px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -52,10 +68,11 @@
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
-  --control-height: 36px;
-  --control-height-compact: 30px;
-  --header-height: 56px;
-  --footer-height: 30px;
+  --control-height: 34px;
+  --control-height-compact: 28px;
+  --header-height: 48px;
+  --footer-height: 28px;
   --motion-fast: 140ms;
-  --shadow-menu: 0 12px 32px #0006;
+  --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.58);
+  --shadow-drawer: 0 16px 40px rgba(0, 0, 0, 0.68);
 }

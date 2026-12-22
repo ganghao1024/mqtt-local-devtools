@@ -8,12 +8,47 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <div class="brand"><img src="icons/icon32.png" alt="" /><div><h1>MQTT Local DevTools</h1><span>报文捕获 · HTTP 调试 · 故障分析</span></div></div>
-    <div id="site" class="status" role="status">正在读取当前页面…</div>
-    <p>监听页面已有的 MQTT WebSocket，无需额外连接 Broker。</p>
-    <ol class="steps"><li>刷新需要调试的网页。</li><li>打开开发者工具，选择 <strong>MQTT</strong> 面板。</li></ol>
-    <p class="hint">所有 HTTP / HTTPS 页面均已启用。</p>
-    <a class="update-link" href="https://github.com/ganghao1024/mqtt-local-devtools/releases/latest" target="_blank" rel="noopener noreferrer" title="在新标签页打开 GitHub 最新发布版本">GitHub 更新 ↗</a>
+    <div class="popup-accent" aria-hidden="true"></div>
+    <div class="popup-shell">
+      <header class="brand">
+        <div class="brand-main">
+          <img src="icons/icon32.png" alt="" />
+          <div>
+            <h1>MQTT Local DevTools</h1>
+            <span>报文捕获 · HTTP 调试 · 故障分析</span>
+          </div>
+        </div>
+        <span class="version-pill">v0.8.7</span>
+      </header>
+
+      <section class="status-card" aria-label="监听状态">
+        <div class="status-card-head">
+          <span class="status-live"><span class="live-dot" aria-hidden="true"></span>监听引擎就绪</span>
+          <span class="hook-badge">WS Hook</span>
+        </div>
+        <div id="site" class="status" role="status">正在读取当前页面…</div>
+        <p class="status-desc">监听页面已有的 MQTT WebSocket，无需额外连接 Broker。</p>
+      </section>
+
+      <div class="caps-row" aria-label="核心能力">
+        <span class="cap-chip">零侵入捕获</span>
+        <span class="cap-chip">字段表对比</span>
+        <span class="cap-chip">cURL 直发</span>
+      </div>
+
+      <section class="steps-card" aria-label="快速开始">
+        <div class="steps-title">快速开始</div>
+        <ol class="steps">
+          <li>刷新需要调试的网页，确保在 WebSocket 建立前注入监听。</li>
+          <li>打开开发者工具，顶部选择 <strong>MQTT Local DevTools</strong> 面板。</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="popup-footer">
+      <p class="hint">所有 HTTP / HTTPS 页面均已启用。</p>
+      <a class="update-link" href="https://github.com/ganghao1024/mqtt-local-devtools/releases/latest" target="_blank" rel="noopener noreferrer" title="在新标签页打开 GitHub 最新发布版本">GitHub 更新 ↗</a>
+    </footer>
     <script src="popup.js"></script>
   </body>
 </html>

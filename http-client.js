@@ -37,6 +37,7 @@
     curlInput: document.querySelector("#curlInput"),
     parseCurlButton: document.querySelector("#parseCurlButton"),
     clearHttpButton: document.querySelector("#clearHttpButton"),
+    toggleCurlCollapseButton: document.querySelector("#toggleCurlCollapseButton"),
     curlParseStatus: document.querySelector("#curlParseStatus"),
     httpRequestForm: document.querySelector("#httpRequestForm"),
     httpMethod: document.querySelector("#httpMethod"),
@@ -649,6 +650,20 @@
       setRequestRunning(false);
     }
   }
+
+  function setCurlCollapsed(collapsed) {
+    elements.curlImportCard.classList.toggle("curl-collapsed", collapsed);
+    elements.httpWorkspace.classList.toggle("curl-is-collapsed", collapsed);
+    if (elements.toggleCurlCollapseButton) {
+      elements.toggleCurlCollapseButton.setAttribute("aria-expanded", String(!collapsed));
+      elements.toggleCurlCollapseButton.textContent = collapsed ? "展开 cURL" : "收起";
+    }
+    if (!collapsed) applyHttpPaneHeights();
+  }
+
+  elements.toggleCurlCollapseButton?.addEventListener("click", () => {
+    setCurlCollapsed(!elements.curlImportCard.classList.contains("curl-collapsed"));
+  });
 
   elements.parseCurlButton.addEventListener("click", parseCurlInput);
   elements.clearHttpButton.addEventListener("click", clearHttpClient);

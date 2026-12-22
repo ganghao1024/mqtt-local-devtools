@@ -1,3 +1,3 @@
 "use strict";
 
-chrome.devtools.panels.create("MQTT", "", "panel.html");
+chrome.devtools.panels.create("MQTT Local DevTools", "", "panel.html");
